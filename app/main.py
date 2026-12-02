@@ -1,3 +1,4 @@
+import os
 import socket
 from contextlib import asynccontextmanager
 
@@ -30,6 +31,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
+    version=os.getenv("APP_VERSION", "dev"),
     lifespan=lifespan,
     debug=settings.debug,
 )
@@ -42,6 +44,11 @@ app.include_router(web.router)
 
 
 Instrumentator().instrument(app).expose(app)
+
+
+@app.get("/version")
+async def get_version() -> dict[str, str]:
+    return {"service": "fleet-management", "version": app.version}
 
 
 @app.get("/instance")

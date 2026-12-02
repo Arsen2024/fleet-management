@@ -1,4 +1,3 @@
-
 # DVO-L3-7F2A91
 apiVersion: apps/v1
 kind: Deployment

@@ -17,10 +17,11 @@ RUN python -m venv /opt/venv \
 
 FROM python:3.13-slim AS runtime
 
-ARG APP_VERSION=1.1.0
+ARG APP_VERSION=1.0.0
 
 LABEL org.opencontainers.image.version="${APP_VERSION}"
 
+ENV APP_VERSION="${APP_VERSION}"
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV PATH="/opt/venv/bin:$PATH"
