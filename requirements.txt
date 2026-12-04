@@ -1,4 +1,6 @@
 fastapi
+# FastAPI 0.165.1 uses the pre-1.46 OpenTelemetry get_logger signature.
+opentelemetry-api<1.46
 uvicorn
 sqlalchemy[asyncio]
 asyncpg
