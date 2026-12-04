@@ -1,6 +1,7 @@
 import os
 import socket
 from contextlib import asynccontextmanager
+from random import random
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -61,6 +62,9 @@ if ENVIRONMENT == "sandbox":
 
 @app.get("/instance")
 async def get_instance():
+    if ENVIRONMENT == "sandbox" and random() < settings.fail_rate:
+        raise HTTPException(status_code=500, detail="Simulated release failure")
+
     return {
         "service": "fleet-management",
         "hostname": socket.gethostname(),
