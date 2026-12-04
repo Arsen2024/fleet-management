@@ -2,13 +2,14 @@ import os
 import socket
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from prometheus_fastapi_instrumentator import Instrumentator
 from redis.asyncio import Redis
 
-from app.config import settings
+from app.config import ENVIRONMENT, settings
 from app.database import init_db, test_connection
+from app.request_logging import RequestLoggingMiddleware
 from app.routers import auth, home, users, vehicles, web
 
 
@@ -42,13 +43,20 @@ app.include_router(home.router)
 app.include_router(vehicles.router)
 app.include_router(web.router)
 
-
+app.add_middleware(RequestLoggingMiddleware)
 Instrumentator().instrument(app).expose(app)
 
 
 @app.get("/version")
 async def get_version() -> dict[str, str]:
     return {"service": "fleet-management", "version": app.version}
+
+
+if ENVIRONMENT == "sandbox":
+
+    @app.get("/observability/error")
+    async def get_observability_error() -> None:
+        raise HTTPException(status_code=500, detail="Observability test error")
 
 
 @app.get("/instance")

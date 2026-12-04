@@ -17,7 +17,7 @@ RUN python -m venv /opt/venv \
 
 FROM python:3.13-slim AS runtime
 
-ARG APP_VERSION=1.3.0
+ARG APP_VERSION=1.4.0
 
 LABEL org.opencontainers.image.version="${APP_VERSION}"
 
@@ -33,4 +33,4 @@ COPY app/ ./app/
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--log-config", "app/logging.json"]
